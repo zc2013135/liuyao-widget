@@ -11,25 +11,29 @@
 
 ## 效果
 
-```
-┌─────────────────┐
-│  丙午日 · 空寅卯 │  ← 起卦日干支与旬空
-│                 │
-│   ▬▬▬▬▬▬▬▬▬     │  ← 六爻（自上而下：上爻→初爻）
-│   ▬▬▬   ▬▬▬     │
-│   ▬▬▬▬▬▬▬▬▬     │
-│   ▬▬▬   ▬▬▬     │
-│   ▬▬▬▬▬▬▬▬▬     │
-│   ▬▬▬   ▬▬▬     │
-│                 │
-│       ↻ 再摇一卦 │
-└─────────────────┘
-```
+三张实拍截图（均为 130×130 组件在博客侧边栏中的真实显示）：
 
-初始态是三枚铜钱 + 「点击摇卦」；每点一次翻转落定一爻；满六爻后铜钱淡出，顶部显示卦名。
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/01-initial.png" width="180" alt="初始态：三枚铜钱与点击摇卦"><br>
+      <sub><b>① 初始态</b><br>三枚铜钱 +「点击摇卦」</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/02-casting.png" width="180" alt="摇卦中：已落五爻"><br>
+      <sub><b>② 摇卦中</b><br>已落五爻，「第 5 爻 · 少阳」</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/03-result.png" width="180" alt="成卦：水泽节 静卦"><br>
+      <sub><b>③ 成卦</b><br>水泽节 · 静卦 · 六爻不动</sub>
+    </td>
+  </tr>
+</table>
+
+顶部一行是起卦日的干支与旬空（图中为「丙午日 · 空寅卯」）。每点一次，铜钱翻转落定，自初爻向上一爻；满六爻后铜钱淡出，顶部显示卦名。
 
 - **有动爻**：顶部左本卦、右变卦，中间 `→`；爻线收窄为左右两列，动爻用朱砂红标出；底部「动 初 三 五 · 3爻变」
-- **静卦**：卦名居中单列，底部「静卦 · 六爻不动」
+- **静卦**（如图 ③）：卦名居中单列，底部「静卦 · 六爻不动」，不显示变卦
 
 ## 快速开始
 
@@ -105,11 +109,16 @@ function rowY(i){ return TOP_Y + (COUNT - 1 - i) * STEP; }
 
 ```
 .
-├── demo.html                  # 单文件演示（双击即可运行）
+├── demo.html                       # 单文件演示（双击即可运行）
 ├── src/
-│   ├── liuyao-card.html       # 结构片段
-│   ├── liuyao-card.css        # 样式
-│   └── liuyao-card.js         # 逻辑
+│   ├── liuyao-card.html            # 结构片段
+│   ├── liuyao-card.css             # 样式
+│   └── liuyao-card.js              # 逻辑
+├── docs/
+│   └── screenshots/
+│       ├── 01-initial.png          # 初始态
+│       ├── 02-casting.png          # 摇卦中
+│       └── 03-result.png           # 成卦
 ├── LICENSE
 └── README.md
 ```
