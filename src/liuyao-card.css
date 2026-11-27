@@ -1,0 +1,129 @@
+/* =========================================================
+   侧边栏四宫格第 3 格：六爻摇卦（mm = momoniu）
+   ---------------------------------------------------------
+   · 画布固定 130×130（组件本体），格子约 137×137，居中放置
+   · 全部选择器都收在 .lyw 下，避免与站内样式互相污染
+   · 暗色模式只换纸底 / 爻线 / 文字色，铜钱保持暖金
+   · 尺寸一律用绝对像素：格子在移动端会更小，rem 会被根字号带着跑
+   ========================================================= */
+
+/* 卡片壳：去掉内边距与编号，内容铺满。
+   背景、纸纹、内高光、阴影全部照抄第 4 格 .mm-cow，
+   保证四宫格里两格是同一款平面底，而不是各画各的。 */
+.quick-card.mm-liuyao{
+  padding:0;
+  gap:0;
+  cursor:pointer;
+  overflow:hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 251, 246, .97), rgba(250, 241, 229, .95)),
+    repeating-linear-gradient(0deg, rgba(135, 86, 43, .025) 0, rgba(135, 86, 43, .025) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(87deg, rgba(135, 86, 43, .018) 0, rgba(135, 86, 43, .018) 1px, transparent 1px, transparent 9px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), rgba(7, 17, 27, .05) 0 2px 6px 2px;
+}
+
+/* 夜间模式与第 4 格同步转深 */
+[data-theme='dark'] .quick-card.mm-liuyao{
+  background:
+    linear-gradient(135deg, rgba(46, 40, 34, .96), rgba(38, 33, 28, .95)),
+    repeating-linear-gradient(0deg, rgba(255, 231, 205, .022) 0, rgba(255, 231, 205, .022) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(87deg, rgba(255, 231, 205, .016) 0, rgba(255, 231, 205, .016) 1px, transparent 1px, transparent 9px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), rgba(0, 0, 0, .25) 0 2px 6px 2px;
+}
+/* 模板会把 html 包进 .quick-card-body（flex 子项，高度 0），
+   所以绝对定位挂在这一层，inset:0 才参照得到真正的格子。 */
+.quick-card.mm-liuyao .quick-card-body{
+  position:absolute;
+  top:0;right:0;bottom:0;left:0;
+  width:auto;height:auto;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:inherit;
+  color:inherit;
+}
+
+/* ---------- 画布 ---------- */
+.lyw{
+  --lyw-ink:#463429;
+  --lyw-move:#a8342a;
+  --lyw-slot:#eae1cd;
+  --lyw-name:#39302a;
+  --lyw-meta:#5f5343;
+  --lyw-hint:#5f5343;
+  --lyw-note:#5b4e3d;
+  --lyw-arrow:#a4957c;
+  --lyw-reset:#a8342a;
+
+  width:100%;height:100%;
+  position:relative;
+  display:block;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  cursor:pointer;
+  outline:none;
+}
+.lyw svg{
+  display:block;
+  width:100%;height:100%;
+  overflow:visible;
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+}
+
+/* ---------- 爻线 ---------- */
+.lyw .yl{stroke:var(--lyw-ink);stroke-width:4;stroke-linecap:round}
+.lyw .yl.mv{stroke:var(--lyw-move)}
+.lyw .yl.slot{stroke:var(--lyw-slot);stroke-width:3.4;stroke-linecap:round}
+
+/* ---------- 文字 ---------- */
+.lyw .lyw-name{fill:var(--lyw-name)}
+.lyw .lyw-name-bian{fill:var(--lyw-move)}
+.lyw .lyw-meta{fill:var(--lyw-meta)}
+.lyw .lyw-hint{fill:var(--lyw-hint)}
+.lyw .lyw-note{fill:var(--lyw-note)}
+.lyw .lyw-arrow{fill:var(--lyw-arrow)}
+.lyw .lyw-reset{fill:var(--lyw-reset)}
+
+/* ---------- 动效 ---------- */
+.lyw .row{transform-box:fill-box;transform-origin:50% 50%}
+.lyw .row.pop{animation:lywPop .3s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes lywPop{from{opacity:0;transform:scaleX(.45)}to{opacity:1;transform:scaleX(1)}}
+.lyw .row.fade{animation:lywFade .32s ease-out both}
+@keyframes lywFade{from{opacity:0;transform:translateY(1.2px)}to{opacity:1;transform:translateY(0)}}
+
+.lyw .lyw-slots{transition:opacity .28s ease}
+.lyw .lyw-slots.hide{opacity:0}
+
+.lyw .lyw-coins{transition:transform .36s cubic-bezier(.3,.8,.3,1),opacity .22s ease}
+.lyw .lyw-coins.hide{opacity:0;pointer-events:none}
+.lyw .coin{transform-box:fill-box;transform-origin:50% 50%}
+.lyw .lyw-coins.spinning .coin{animation:lywFlip .2s linear infinite}
+@keyframes lywFlip{0%{transform:scaleY(1)}45%{transform:scaleY(.12)}100%{transform:scaleY(1)}}
+.lyw .coin.land{animation:lywLand .26s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes lywLand{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+
+.lyw .dim{opacity:0}
+.lyw .lyw-name,.lyw .lyw-arrow{transition:opacity .3s ease}
+.lyw .lyw-note,.lyw .lyw-reset,.lyw .lyw-hint{transition:opacity .24s ease}
+/* 文字只靠 .dim 控制显隐，不再额外叠透明度，否则浅底上会再淡一层 */
+.lyw .lyw-reset.nudge{animation:lywNudge .5s ease-out}
+@keyframes lywNudge{0%,100%{transform:translateY(0)}30%{transform:translateY(-1.4px)}60%{transform:translateY(.7px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .lyw .row.pop,.lyw .row.fade,.lyw .coin.land,
+  .lyw .lyw-coins.spinning .coin,.lyw .lyw-reset.nudge{animation:none!important}
+}
+
+/* ---------- 暗色模式：换纸底与墨色，铜钱保持暖金 ---------- */
+[data-theme='dark'] .lyw{
+  --lyw-ink:#d9cdb9;
+  --lyw-move:#e07a68;
+  --lyw-slot:#3a3f4c;
+  --lyw-name:#e8ddcb;
+  --lyw-meta:#c6bcac;
+  --lyw-hint:#c6bcac;
+  --lyw-note:#c6bcac;
+  --lyw-arrow:#857f74;
+  --lyw-reset:#e07a68;
+}
